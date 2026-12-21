@@ -1,0 +1,10 @@
+baseURL = 'https://example.org/'
+locale = 'en-us'
+title = "It's Not Unhealthy"
+
+disableKinds = ['taxonomy', 'term', 'section']
+
+[markup]
+        [markup.highlight]
+                style = "github"
+

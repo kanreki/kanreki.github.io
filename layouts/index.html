@@ -1,0 +1,21 @@
+{{ define "main" }}
+  <link href="{{ "pagefind/pagefind-ui.css" | relURL }}" rel="stylesheet">
+  <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
+
+  <div id="search" style="margin-bottom: 2rem;"></div>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      new PagefindUI({ element: "#search", showSubResults: true });
+    });
+  </script>
+
+  <h2>All Recipes</h2>
+  <ul>
+    {{ range where .Site.RegularPages "Section" "recipes" }}
+      <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ with .Params.description }} — <span class="meta">{{ . }}</span>{{ end }}
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}

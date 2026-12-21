@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  <style>
+    :root { --bg: #fdfcfb; --fg: #222; --muted: #666; --accent: #b85028; --border: #e5e0d8; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 680px; margin: 0 auto; padding: 2rem 1rem; background: var(--bg); color: var(--fg); }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 2rem; }
+    header a { text-decoration: none; font-weight: 700; color: var(--fg); font-size: 1.2rem; }
+    h1 { line-height: 1.2; margin-bottom: 0.5rem; }
+    h2 { margin-top: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.25rem; }
+    a { color: var(--accent); }
+    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .tags span { background: #f0ece4; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.85rem; margin-right: 0.4rem; }
+    li { margin-bottom: 0.4rem; }
+    img { max-width: 100%;  height: auto; border-radium: 6px; margin: 1rm 0; }
+    @media print { header, .no-print { display: none; } body { padding: 0; max-width: 100%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a>
+  </header>
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+</body>
+</html>

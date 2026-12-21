@@ -1,0 +1,24 @@
+{{ define "main" }}
+  <article data-pagefind-body>
+    <h1>{{ .Title }}</h1>
+
+    <div class="meta">
+      {{ with .Params.prep_time }}<strong>Prep:</strong> {{ . }} &nbsp;|&nbsp; {{ end }}
+      {{ with .Params.cook_time }}<strong>Cook:</strong> {{ . }} &nbsp;|&nbsp; {{ end }}
+      {{ with .Params.servings }}<strong>Servings:</strong> {{ . }}{{ end }}
+    </div>
+
+    {{ if or .Params.tags .Params.ingredients_main }}
+      <div class="tags" style="margin-bottom: 1.5rem;">
+        {{ range .Params.tags }}
+          <span data-pagefind-filter="Tag">{{ . }}</span>
+        {{ end }}
+        {{ range .Params.ingredients_main }}
+          <span data-pagefind-filter="Main Ingredient">{{ . }}</span>
+        {{ end }}
+      </div>
+    {{ end }}
+
+    {{ .Content }}
+  </article>
+{{ end }}
